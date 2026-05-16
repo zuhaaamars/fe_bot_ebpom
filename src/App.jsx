@@ -5,8 +5,8 @@ import Navbar from './components/Navbar';
 
 // USER
 import Dashboard from './pages/User/Dashboard'; 
-import UploadDokumen from './pages/user/UploadDokumen';
-import Monitoring from './pages/user/Monitoring';
+import UploadDokumen from './pages/User/UploadDokumen';
+import Monitoring from './pages/User/Monitoring';
 
 // ADMIN
 import ManajemenUser from './pages/Admin/Users';
