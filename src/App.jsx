@@ -3,10 +3,14 @@ import Auth from './pages/Auth';
 import Sidebar from './components/Sidebar'; 
 import Navbar from './components/Navbar'; 
 
-// IMPORT HALAMAN UTAMA (Pastikan nama folder 'user' atau 'User' sesuai di komputer kamu)
+// USER
 import Dashboard from './pages/User/Dashboard'; 
 import UploadDokumen from './pages/user/UploadDokumen';
 import Monitoring from './pages/user/Monitoring';
+
+// ADMIN
+import ManajemenUser from './pages/Admin/Users';
+import LogAktivitas from './pages/Admin/Logs';
 
 export default function App() {
   // State untuk menyimpan data user yang sedang login (null berarti belum login)
@@ -52,37 +56,14 @@ export default function App() {
         {/* CONTAINER ROUTING KOMPONEN HALAMAN */}
         <main className="flex-1 overflow-x-hidden overflow-y-auto p-6 text-gray-700 bg-gray-50">
           
-          {/* HALAMAN GENERAL STAFF */}
+          {/* HALAMAN STAFF */}
           {currentPage === 'dashboard' && <Dashboard user={user} />}
           {currentPage === 'upload_dokumen' && <UploadDokumen />}
           {currentPage === 'monitoring' && <Monitoring />}
 
-          {/* HALAMAN GENERAL STAFF */}
-          {/* D. Halaman Manajemen User */}
-          {currentPage === 'users' && (user.role === 'Admin' || user.role === 'Super Admin') && (
-            <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
-              <h2 className="text-xl font-bold mb-2 text-gray-900">Manajemen Akun Pengguna</h2>
-              <p className="text-sm text-gray-500 mb-4">
-                Halaman khusus Administrator untuk mendaftarkan akun baru, mengubah hak akses, atau membekukan akun staff importir.
-              </p>
-              <div className="border-2 border-dashed border-gray-200 rounded-xl p-12 text-center text-gray-400 text-xs">
-                Daftar Tabel Manajemen User & Role Access Control
-              </div>
-            </div>
-          )}
-
-          {/* E. Halaman Log Aktivitas Sistem */}
-          {currentPage === 'logs' && (user.role === 'Admin' || user.role === 'Super Admin') && (
-            <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
-              <h2 className="text-xl font-bold mb-2 text-gray-900">Log Aktivitas Sistem</h2>
-              <p className="text-sm text-gray-500 mb-4">
-                Rekaman jejak digital transaksi komparasi, audit upload berkas kotor, dan seluruh aktivitas krusial sistem.
-              </p>
-              <div className="border-2 border-dashed border-gray-200 rounded-xl p-12 text-center text-gray-400 text-xs">
-                Audit Trail Log & System Activity History
-              </div>
-            </div>
-          )}
+          {/* HALAMAN GENERAL Admin */}
+          {currentPage === 'users' && user.role === 'Admin' && (<ManajemenUser />)}
+          {currentPage === 'logs' && user.role === 'Admin' && (<LogAktivitas />)}
 
         </main>
       </div>
